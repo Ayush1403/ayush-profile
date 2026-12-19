@@ -1,0 +1,220 @@
+*{box-sizing:border-box}
+main{
+ --ink:#161516;--paper:#fffdf4;--bg:#ffe260;--dot:#1b120f3b;--pink:#ffa4cd;
+ --line:3px solid #141414;--space:clamp(16px,4vw,32px);
+ min-height:100svh;display:grid;place-items:center;padding:28px 16px;
+ background:radial-gradient(var(--dot) 1px,transparent 1.5px) 0 0/17px 17px,var(--bg);
+ color:var(--ink);font:600 16px 'Space Grotesk Variable',sans-serif
+}
+.dark{--bg:#24232b;--paper:#35343e;--ink:#fffdf4;--dot:#ffffff26;--pink:#ff8cb8;color-scheme:dark}
+article{width:min(100%,750px);min-width:0;background:var(--paper);border:var(--line);border-radius:16px;box-shadow:8px 8px #141414}
+header{display:flex;align-items:center;position:relative;gap:var(--space);padding:26px var(--space) 40px;background:var(--pink);color:#141414;border-radius:12px 12px 0 0}
+header:after{content:"";position:absolute;inset:auto 0 0;height:16px;background:repeating-conic-gradient(#141414 0 25%,#fffdf4 0 50%) 0 0/16px 16px;border-block:2px solid}
+canvas{width:100%;display:block;image-rendering:pixelated}
+h1,h2,p,ul{margin:0}
+h1,h2{font:400 clamp(26px,6.1vw,49px)/1.04 Bungee,sans-serif;letter-spacing:-.035em}
+strong{display:block;font-size:clamp(18px,3.5vw,23px);margin:10px 0 3px}
+p,h2,nav,ul,footer,button,a{display:flex;align-items:center;gap:8px}
+p{font-size:14px}
+button,a{justify-content:center;cursor:pointer;min-height:44px;padding:0 13px;background:#fffdf4;color:#141414;border:var(--line);border-radius:8px;font:700 16px 'Space Grotesk Variable',sans-serif;text-decoration:none;box-shadow:3px 3px #141414;transition:transform .14s,box-shadow .14s}
+.theme{position:absolute;right:18px;top:18px;width:46px;padding:0;border-radius:50%;height:46px}
+section{padding:22px var(--space)}
+h2{font-size:22px;gap:10px}
+small{font:700 14px 'Space Grotesk Variable';background:#b9ef92;color:#141414;padding:2px 7px;border:2px solid;border-radius:6px}
+nav,ul{flex-wrap:wrap}
+nav{margin:12px 0 18px;gap:10px}
+nav button{font-size:14px;border-width:2px;box-shadow:2px 2px #141414}
+nav [aria-pressed=true]{background:#ffdf45;box-shadow:none;transform:translate(2px,2px)}
+ul{padding:0;list-style:none;gap:8px}
+li{font:400 20px/1.2 "Patrick Hand",cursive;padding:4px 11px;border:1.5px solid;border-radius:5px;background:var(--paper);cursor:default}
+li:hover{background:#a6d6ff;color:#141414;z-index:1}
+footer{padding:0 var(--space) 26px;gap:14px;flex-wrap:wrap}
+footer>*{flex:1;min-height:52px}
+footer button{background:#a5ccff}
+footer a{background:#b9ef92}
+footer svg{width:20px}
+output{flex-basis:100%;user-select:all;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid #0759ff;outline-offset:4px}
+@media(hover:hover){button:hover,a:hover{translate:-1px -2px;box-shadow:4px 5px #141414}}
+button:active,a:active{translate:2px 2px;box-shadow:none}
+@media(max-width:550px){
+ main{padding:16px 13px 22px}
+ header{display:block;padding:16px var(--space) 34px}
+ h1{font-size:clamp(24px,7.5vw,38px)}
+ h1 br{display:none}h1 br:after{content:' '}
+ nav{display:grid;grid-template-columns:repeat(3,1fr)}
+ nav button{padding:0 4px;font-size:13px}
+ li{font-size:18px;padding:4px 8px}
+ footer>*{flex-basis:100%}
+}
+@media(prefers-reduced-motion:reduce){button,a{transition:none;translate:none!important}}
+
+/* Hand-inked accents */
+.ink{pointer-events:none;position:absolute;fill:none;stroke:currentColor;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;overflow:visible}
+h1 span,h2 span,li,footer{position:relative}
+h1 span{display:inline-block}
+.underline{left:-1%;bottom:-.13em;width:103%;height:.31em;color:#2248c2}
+.spark{width:12%;height:27%;top:10%;left:58%;fill:#ffe260;transform:rotate(9deg)}
+.arrow{width:16%;height:40%;right:4%;bottom:17%;transform:rotate(-7deg)}
+h2 span{margin:0 7px}
+.circle{width:140%;height:190%;top:-48%;left:-20%;color:#cb2462;transform:rotate(-3deg);stroke-width:2.6}
+.dark .circle{color:#ff94be}
+nav{margin-top:19px}
+.scratch{width:94%;height:8px;bottom:-1px;left:3%;color:#2349be;stroke-dasharray:1;stroke-dashoffset:1}
+li:hover .scratch{stroke-dashoffset:0}
+footer .burst{width:30px;height:30px;right:4px;top:-24px;transform:rotate(12deg)}
+li{border-radius:5% 7% 6% 4% / 13% 17% 10% 19%}
+li:nth-child(even){border-radius:7% 3% 8% 4% / 20% 10% 16% 10%}
+@media(max-width:550px){
+ .spark{width:54px;height:46px;left:125px;top:13px}
+ .arrow{left:124px;top:52px;width:76px;height:56px}
+ footer .burst{width:20px;height:20px;right:3px;top:-17px}
+}
+@media(prefers-reduced-motion:no-preference){
+ header .ink path,.circle path{stroke-dasharray:1;animation:pen .55s ease-out .24s backwards}
+ .circle path{animation-delay:.45s}
+ .scratch{transition:stroke-dashoffset .28s ease-out}
+ footer:has(:hover) .burst path{stroke-dasharray:1;animation:pen .28s ease-out}
+}
+@keyframes pen{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+
+
+
+.bubble{position:absolute;right:-13px;top:-14px;background:#fffdf4;border:2px solid;
+  border-radius:50%;padding:1px 14px 5px;font:26px/1 'Patrick Hand',cursive;
+  box-shadow:2px 2px #141414;transform:rotate(9deg);pointer-events:none}
+.bubble:empty{display:none}
+.bubble:after{content:'';position:absolute;bottom:-6px;left:11px;width:10px;height:10px;
+ background:#fffdf4;border:solid #141414;border-width:0 0 2px 2px;transform:skew(-25deg) rotate(-22deg)}
+@media(prefers-reduced-motion:no-preference){.bubble:not(:empty){animation:hello .23s cubic-bezier(.18,1.6,.4,1)}}
+@keyframes hello{from{opacity:0;transform:rotate(-9deg) scale(.5)}}
+@media(max-width:550px){.bubble{font-size:21px;right:-20px;top:-8px}}
+
+.cartoon{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0}
+.portrait[data-hi=true] canvas{opacity:0}
+.portrait[data-hi=true] .cartoon{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+ .portrait canvas,.cartoon{transition:opacity .13s ease-out}
+ .cartoon{transform:scale(.87);transform-origin:50% 90%;transition:opacity .14s,transform .28s cubic-bezier(.2,1.55,.4,1)}
+ .portrait[data-hi=true] .cartoon{transform:scale(1)}
+}
+
+/* The card sits in front of the actor and masks his lower half. */
+main{--actor:clamp(118px,21vw,168px);padding-top:calc(var(--actor) + 16px);overflow-x:clip}
+.stage{width:min(100%,750px);min-width:0;position:relative;isolation:isolate}
+article{position:relative;z-index:1}
+button.portrait{
+ position:absolute;left:28%;top:calc(var(--actor) * -.59);width:var(--actor);height:var(--actor);
+ background:none;border:0;box-shadow:none;padding:0;display:block;translate:none;
+ color:#141414;transition:none;-webkit-tap-highlight-color:transparent
+}
+.actor{display:block;position:relative;width:100%;height:100%}
+.portrait[data-hi=true] .actor{transform:translateY(-41%)}
+.portrait .bubble{top:6%;right:-30%}
+@media(max-width:550px){.portrait .bubble{right:-24%}}
+@media(prefers-reduced-motion:no-preference){
+ .actor{transition:transform .34s cubic-bezier(.22,1,.36,1)}
+}
+@media(max-width:550px){
+ .spark{left:auto;right:17px;top:76px;width:38px;height:32px}
+ .arrow{display:none}
+ h1{padding-right:46px}
+ h1 br{display:inline}
+}
+
+
+button.portrait{cursor:grab;touch-action:none;user-select:none}
+.portrait[data-motion=drag]{cursor:grabbing}
+.portrait[data-motion] .actor{transform:none;transition:none}
+.portrait[data-motion] canvas{opacity:1;transition:none}
+.portrait[data-motion] .cartoon,.portrait[data-motion] .bubble{visibility:hidden}
+
+li{padding:0;border:none}
+button.skillTag{position:relative;font:inherit;color:inherit;cursor:help;padding:4px 11px;
+ min-height:34px;border:1.5px solid;border-radius:inherit;background:transparent;box-shadow:none;translate:none}
+.skillTag:focus-visible{background:#a6d6ff;color:#141414}
+
+.presenter{position:absolute;z-index:0;bottom:calc(100% - 13px);left:clamp(0px,calc(28% + var(--actor)/2 - 260px),100%);
+ width:min(100%,520px);pointer-events:none;color:#17151b;text-align:center}
+.presenter canvas{width:clamp(94px,15vw,138px);margin:-3px auto 0;position:relative}
+.sign{background:#fff9d8;border:3px solid #151515;box-shadow:4px 4px #141414;
+ padding:6px 10px 9px;border-radius:5px;font:21px/1.08 'Patrick Hand',cursive;text-wrap:balance}
+.sign b{display:table;background:#ffe260;font:700 15px/1.25 'Space Grotesk Variable',sans-serif;
+ padding:1px 6px;margin:0 auto 4px}
+.presenter + .portrait{visibility:hidden}
+@media(max-width:550px){
+ button.skillTag{padding:5px 8px;min-height:38px}
+ .sign{font-size:18px}
+ .sign b{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .cheer{animation:hooray .45s ease-out}
+}
+@keyframes hooray{
+ 0%{transform:translateY(12px) scale(.95)}
+ 32%{transform:translateY(-8px) rotate(-1deg)}
+ 58%{transform:translateY(2px)}
+ 80%{transform:translateY(-3px) rotate(1deg)}
+}
+main{padding-top:max(202px,calc(var(--actor) + 42px))}
+@media(max-width:550px){main{padding-top:182px}}
+
+
+
+/* Keep a permanent space for the cheer so the card never jumps on hover. */
+main{--actor:126px;--space:22px;--headroom:162px;position:relative;height:100dvh;
+ min-height:0;overflow:clip;padding:0;display:flex;justify-content:center;align-items:center}
+.stage{width:min(calc(100% - 34px),690px);flex:none;transform-origin:center center}
+header{padding:14px var(--space) 26px}
+header:after{height:10px;background-size:12px 12px}
+h1{font-size:clamp(26px,5vw,36px)}
+strong{font-size:18px;margin:5px 0 0}
+p{font-size:13px}
+section{padding:14px var(--space)}
+h2{font-size:18px}
+nav{margin:12px 0;gap:8px}
+nav button{min-height:36px;padding:0 10px;font-size:13px}
+ul{gap:6px}
+li{font-size:17px}
+button.skillTag{min-height:29px;padding:2px 8px}
+footer{padding-bottom:17px;gap:10px}
+footer>*{min-height:42px;font-size:15px}
+footer .burst{width:21px;right:1px}
+.presenter{bottom:calc(100% - 10px)}
+.presenter canvas{width:104px}
+.sign{font-size:18px;padding:4px 8px 6px}
+.sign b{font-size:14px;margin-bottom:2px}
+@media(max-width:570px){
+ main{--actor:104px;--space:12px;--headroom:148px}
+ .stage{width:calc(100% - 24px)}
+ header{padding:10px var(--space) 20px}
+ h1{font-size:24px}
+ strong{font-size:16px}
+ .theme{right:9px;top:9px;min-height:38px;height:38px;width:38px}
+ .spark{top:58px;right:10px;width:32px}
+ .arrow{display:none}
+ section{padding:10px var(--space)}
+ nav{display:flex;gap:5px;margin:10px 0;justify-content:space-between}
+ nav button{min-height:32px;padding:0 5px;font-size:12px}
+ ul{gap:5px}
+ li{font-size:16px}
+ button.skillTag{min-height:27px;padding:2px 6px}
+ footer>*{flex:1;min-height:38px;padding:0 3px;font-size:13px;gap:4px}
+ footer svg{width:16px}
+ footer{padding-bottom:12px}
+ .presenter canvas{width:90px}
+ .sign{font-size:16px}
+}
+@media(max-width:390px){
+ nav{display:grid;grid-template-columns:repeat(3,1fr)}
+ nav button{min-height:29px}
+}
+@media(max-width:440px){nav{display:grid;grid-template-columns:repeat(3,1fr)}nav button{min-height:29px}}
+@media(max-width:360px) and (max-height:650px){
+ .stage{width:360px}
+}
+@media(min-width:571px){.arrow{right:12%;bottom:14%;height:36%}}
+button.nameTrigger{display:block;font:inherit;letter-spacing:inherit;color:inherit;text-align:left;
+ padding:0;border:0;box-shadow:none;background:none;translate:none}
+button.detailTrigger{font:inherit;color:inherit;min-height:24px;padding:0;background:none;border:none;box-shadow:none;translate:none}
+.detailTrigger:hover,.detailTrigger:focus-visible{text-decoration:underline wavy #2248c2 1.5px;text-underline-offset:3px}
