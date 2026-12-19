@@ -88,7 +88,10 @@ function Profile(){
     gsap.timeline().to(target,{scale:1.09,y:-5,rotation:-4,duration:.13})
       .to(target,{scale:1,y:0,rotation:0,duration:.38,ease:'back.out(2.5)'})
   })
-  const toggle=contextSafe(()=>{
+  const toggle=contextSafe((event)=>{
+    // Both layers share an origin so reversing mid-transition stays smooth.
+    const button=event.currentTarget.getBoundingClientRect()
+    root.current.style.setProperty("--origin", (button.left+button.width/2)+"px "+(button.top+button.height/2)+"px")
     setDark(!dark)
     try{localStorage.theme=dark?'light':'dark'}catch{}
     if(!reduced.matches){
@@ -156,6 +159,7 @@ function Profile(){
   </main>
 }
 createRoot(document.querySelector('#root')).render(<Profile/>)
+
 
 
 

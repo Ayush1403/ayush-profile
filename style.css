@@ -1,9 +1,9 @@
 *{box-sizing:border-box}
 main{
- --ink:#161516;--paper:#fffdf4;--bg:#ffe260;--dot:#1b120f3b;--pink:#ffa4cd;
+ --ink:#161516;--paper:#fffdf4;--pink:#ffa4cd;
  --line:3px solid #141414;--space:clamp(16px,4vw,32px);
  min-height:100svh;display:grid;place-items:center;padding:28px 16px;
- background:radial-gradient(var(--dot) 1px,transparent 1.5px) 0 0/17px 17px,var(--bg);
+ background:radial-gradient(#1b120f3b 1px,transparent 1.5px) 0 0/17px 17px,#ffe260;
  color:var(--ink);font:600 16px 'Space Grotesk Variable',sans-serif
 }
 .dark{--bg:#24232b;--paper:#35343e;--ink:#fffdf4;--dot:#ffffff26;--pink:#ff8cb8;color-scheme:dark}
@@ -218,3 +218,18 @@ button.nameTrigger{display:block;font:inherit;letter-spacing:inherit;color:inher
  padding:0;border:0;box-shadow:none;background:none;translate:none}
 button.detailTrigger{font:inherit;color:inherit;min-height:24px;padding:0;background:none;border:none;box-shadow:none;translate:none}
 .detailTrigger:hover,.detailTrigger:focus-visible{text-decoration:underline wavy #2248c2 1.5px;text-underline-offset:3px}
+
+
+/* The two circles travel together, with a narrow pink edge between them. */
+main::before,main::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ clip-path:circle(0 at var(--origin,50% 50%));
+}
+main::before{background:var(--pink)}
+main::after{background:radial-gradient(#ffffff26 1px,transparent 1.5px) 0 0/17px 17px,#24232b}
+main.dark::before,main.dark::after{clip-path:circle(145vmax at var(--origin,50% 50%))}
+.stage{z-index:1}
+@media(prefers-reduced-motion:no-preference){
+ main::before,main::after{transition:clip-path .68s cubic-bezier(.42,0,.36,1)}
+ main.dark::after,main:not(.dark)::before{transition-delay:16ms}
+}
